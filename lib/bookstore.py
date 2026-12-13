@@ -1,3 +1,4 @@
+
 class Bookstore:
     def __init__(self):
         self.books = []
@@ -40,3 +41,33 @@ class Bookstore:
 
         for order in self.orders:
             order.display_order()
+
+    def update_book(self, title):
+        for book in self.books:
+            if book.title.lower() == title.lower():
+                print("Enter the new book information.")
+
+                new_title = input("Enter new title: ")
+                new_author = input("Enter new author: ")
+
+                try:
+                    new_price = float(input("Enter new price: "))
+                    new_quantity = int(input("Enter new quantity: "))
+
+                    if not new_title.strip() or not new_author.strip():
+                        print("Title and author cannot be empty.")
+                        return
+
+                    book.title = new_title
+                    book.author = new_author
+                    book.price = new_price
+                    book.quantity = new_quantity
+
+                    print("Book updated successfully!")
+
+                except ValueError as error:
+                    print(f"Error: {error}")
+
+                return
+
+        print("Book not found.")
