@@ -1,6 +1,7 @@
 
 from lib.book import Book
 from lib.customer import Customer
+from lib.order import Order
 
 
 class BookstoreCLI:
@@ -14,7 +15,9 @@ class BookstoreCLI:
         print("3. View Orders")
         print("4. Add Book")
         print("5. Register Customer")
-        print("6. Exit")
+        print("6. Create Order")
+        print("7. Update Book")
+        print("8. Exit")
 
     def add_book(self):
         title = input("Enter book title: ")
@@ -51,6 +54,72 @@ class BookstoreCLI:
         except ValueError:
             print("Please enter a valid customer ID.")
 
+    def create_order(self):
+        if not self.bookstore.customers:
+            print("Please register a customer first.")
+            return
+
+        if not self.bookstore.books:
+            print("Please add books first.")
+            return
+
+        try:
+            customer_id = int(input("Enter customer ID: "))
+
+            customer = None
+
+            for registered_customer in self.bookstore.customers:
+                if registered_customer.customer_id == customer_id:
+                    customer = registered_customer
+                    break
+
+            if customer is None:
+                print("Customer not found.")
+                return
+
+            order_id = len(self.bookstore.orders) + 1
+            order = Order(order_id, customer)
+
+            while True:
+                self.bookstore.display_books()
+
+                book_title = input("Enter book title to order (or done): ")
+
+                if book_title.lower() == "done":
+                    break
+
+                book = None
+
+                for available_book in self.bookstore.books:
+                    if available_book.title.lower() == book_title.lower():
+                        book = available_book
+                        break
+
+                if book is None:
+                    print("Book not found.")
+                    continue
+
+                try:
+                    quantity = int(input("Enter quantity: "))
+                    order.add_book(book, quantity)
+                    print("Book added to order.")
+
+                except ValueError as error:
+                    print(f"Error: {error}")
+
+            if order.items:
+                self.bookstore.add_order(order)
+                order.display_order()
+            else:
+                print("No books were added to the order.")
+
+        except ValueError:
+            print("Please enter a valid customer ID.")
+
+    def update_book(self):
+        title = input("Enter the title of the book to update: ")
+        self.bookstore.update_book(title)
+
     def run(self):
         while True:
             self.display_menu()
@@ -73,6 +142,12 @@ class BookstoreCLI:
                 self.register_customer()
 
             elif choice == "6":
+                self.create_order()
+
+            elif choice == "7":
+                self.update_book()
+
+            elif choice == "8":
                 print("Thank you for using the bookstore system!")
                 break
 
