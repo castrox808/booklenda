@@ -1,3 +1,4 @@
+
 from lib.order_item import OrderItem
 
 
@@ -39,3 +40,4 @@ class Order:
             )
 
         print(f"Total: {self.calculate_total()}")
+

@@ -13,3 +13,4 @@ class Admin(User):
 
     def add_book(self, bookstore, book):
         bookstore.add_book(book)
+

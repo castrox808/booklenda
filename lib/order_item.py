@@ -1,3 +1,4 @@
+
 class OrderItem:
     def __init__(self, order, book, quantity):
         if not isinstance(quantity, int) or quantity <= 0:

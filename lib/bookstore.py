@@ -45,18 +45,16 @@ class Bookstore:
     def update_book(self, title):
         for book in self.books:
             if book.title.lower() == title.lower():
-                print("Enter the new book information.")
-
                 new_title = input("Enter new title: ")
                 new_author = input("Enter new author: ")
+
+                if not new_title.strip() or not new_author.strip():
+                    print("Title and author cannot be empty.")
+                    return
 
                 try:
                     new_price = float(input("Enter new price: "))
                     new_quantity = int(input("Enter new quantity: "))
-
-                    if not new_title.strip() or not new_author.strip():
-                        print("Title and author cannot be empty.")
-                        return
 
                     book.title = new_title
                     book.author = new_author
@@ -71,3 +69,21 @@ class Bookstore:
                 return
 
         print("Book not found.")
+
+    def update_customer(self, customer_id):
+        for customer in self.customers:
+            if customer.customer_id == customer_id:
+                new_name = input("Enter new customer name: ")
+                new_email = input("Enter new customer email: ")
+
+                if not new_name.strip() or not new_email.strip():
+                    print("Name and email cannot be empty.")
+                    return
+
+                customer.name = new_name
+                customer.email = new_email
+
+                print("Customer updated successfully!")
+                return
+
+        print("Customer not found.")
