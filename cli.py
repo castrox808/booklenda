@@ -1,3 +1,8 @@
+
+from lib.book import Book
+from lib.customer import Customer
+
+
 class BookstoreCLI:
     def __init__(self, bookstore):
         self.bookstore = bookstore
@@ -8,7 +13,8 @@ class BookstoreCLI:
         print("2. View Customers")
         print("3. View Orders")
         print("4. Add Book")
-        print("5. Exit")
+        print("5. Register Customer")
+        print("6. Exit")
 
     def add_book(self):
         title = input("Enter book title: ")
@@ -18,13 +24,20 @@ class BookstoreCLI:
             price = float(input("Enter book price: "))
             quantity = int(input("Enter quantity: "))
 
-            from lib.book import Book
-
             book = Book(title, author, price, quantity)
             self.bookstore.add_book(book)
 
         except ValueError as error:
             print(f"Error: {error}")
+
+    def register_customer(self):
+        name = input("Enter customer name: ")
+        email = input("Enter customer email: ")
+        customer_id = input("Enter customer ID: ")
+
+        customer = Customer(name, email, customer_id)
+
+        self.bookstore.add_customer(customer)
 
     def run(self):
         while True:
@@ -45,37 +58,9 @@ class BookstoreCLI:
                 self.add_book()
 
             elif choice == "5":
-                print("Thank you for using the bookstore system!")
-                break
+                self.register_customer()
 
-            else:
-                print("Invalid choice. Please try again.")
-    def __init__(self, bookstore):
-        self.bookstore = bookstore
-
-    def display_menu(self):
-        print("\n===== BOOKSTORE MANAGEMENT SYSTEM =====")
-        print("1. View Books")
-        print("2. View Customers")
-        print("3. View Orders")
-        print("4. Exit")
-
-    def run(self):
-        while True:
-            self.display_menu()
-
-            choice = input("Choose an option: ")
-
-            if choice == "1":
-                self.bookstore.display_books()
-
-            elif choice == "2":
-                self.bookstore.display_customers()
-
-            elif choice == "3":
-                self.bookstore.display_orders()
-
-            elif choice == "4":
+            elif choice == "6":
                 print("Thank you for using the bookstore system!")
                 break
 
