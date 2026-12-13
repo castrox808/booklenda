@@ -20,6 +20,10 @@ class BookstoreCLI:
         title = input("Enter book title: ")
         author = input("Enter author: ")
 
+        if not title.strip() or not author.strip():
+            print("Title and author cannot be empty.")
+            return
+
         try:
             price = float(input("Enter book price: "))
             quantity = int(input("Enter quantity: "))
@@ -33,11 +37,19 @@ class BookstoreCLI:
     def register_customer(self):
         name = input("Enter customer name: ")
         email = input("Enter customer email: ")
-        customer_id = input("Enter customer ID: ")
 
-        customer = Customer(name, email, customer_id)
+        if not name.strip() or not email.strip():
+            print("Name and email cannot be empty.")
+            return
 
-        self.bookstore.add_customer(customer)
+        try:
+            customer_id = int(input("Enter customer ID: "))
+
+            customer = Customer(name, email, customer_id)
+            self.bookstore.add_customer(customer)
+
+        except ValueError:
+            print("Please enter a valid customer ID.")
 
     def run(self):
         while True:
@@ -66,3 +78,4 @@ class BookstoreCLI:
 
             else:
                 print("Invalid choice. Please try again.")
+
