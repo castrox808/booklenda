@@ -17,7 +17,8 @@ class BookstoreCLI:
         print("5. Register Customer")
         print("6. Create Order")
         print("7. Update Book")
-        print("8. Exit")
+        print("8. Update Customer")
+        print("9. Exit")
 
     def add_book(self):
         title = input("Enter book title: ")
@@ -120,6 +121,14 @@ class BookstoreCLI:
         title = input("Enter the title of the book to update: ")
         self.bookstore.update_book(title)
 
+    def update_customer(self):
+        try:
+            customer_id = int(input("Enter customer ID to update: "))
+            self.bookstore.update_customer(customer_id)
+
+        except ValueError:
+            print("Please enter a valid customer ID.")
+
     def run(self):
         while True:
             self.display_menu()
@@ -148,9 +157,13 @@ class BookstoreCLI:
                 self.update_book()
 
             elif choice == "8":
+                self.update_customer()
+
+            elif choice == "9":
                 print("Thank you for using the bookstore system!")
                 break
 
             else:
                 print("Invalid choice. Please try again.")
+
 
