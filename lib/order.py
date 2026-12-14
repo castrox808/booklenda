@@ -15,7 +15,7 @@ class Order:
         if book.quantity < quantity:
             raise ValueError("Not enough books in stock")
 
-        item = OrderItem(self, book, quantity)
+        item = OrderItem(self.customer, book, quantity)
         self.items.append(item)
 
         book.quantity -= quantity
@@ -40,4 +40,3 @@ class Order:
             )
 
         print(f"Total: {self.calculate_total()}")
-

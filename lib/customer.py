@@ -7,6 +7,7 @@ class Customer(User):
         super().__init__(name, email)
         self.customer_id = customer_id
         self.orders = []
+        self.order_items = []
 
     def display_info(self):
         super().display_info()
@@ -14,3 +15,7 @@ class Customer(User):
 
     def add_order(self, order):
         self.orders.append(order)
+
+        for item in order.items:
+            self.order_items.append(item)
+
