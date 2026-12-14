@@ -9,7 +9,7 @@ class BookstoreCLI:
         self.bookstore = bookstore
 
     def display_menu(self):
-        print("\n===== BOOKSTORE MANAGEMENT SYSTEM =====")
+        print("\n===== BOOKLENDA - BOOKSTORE MANAGEMENT SYSTEM =====")
         print("1. View Books")
         print("2. View Customers")
         print("3. View Orders")

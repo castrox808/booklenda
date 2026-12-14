@@ -1,5 +1,5 @@
 
-# Bookstore Management System
+# Booklenda - Bookstore Management System
 
 ## About the Project
 
