@@ -1,10 +1,12 @@
 
+
 class Book:
     def __init__(self, title, author, price, quantity):
         self.title = title
         self.author = author
         self.price = price
         self.quantity = quantity
+        self.order_items = []
 
     @property
     def price(self):

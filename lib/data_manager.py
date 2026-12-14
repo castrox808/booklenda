@@ -111,7 +111,7 @@ class DataManager:
                     book = bookstore.books[book_index]
 
                     item = OrderItem(
-                        order,
+                        customer,
                         book,
                         item_data["quantity"]
                     )
@@ -122,4 +122,3 @@ class DataManager:
             customer.add_order(order)
 
         print("Data loaded successfully!")
-
