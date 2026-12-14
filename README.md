@@ -21,13 +21,13 @@ The program also saves data in a JSON file so that the information is not lost w
 
 ## OOP Concepts Used
 
-**Inheritance:** I created a User class which is inherited by the Customer and Admin classes.
+**Inheritance:** The User class is inherited by Customer and Admin.
 
-**Encapsulation:** I used properties and setters in the Book class to control the price and quantity of books.
+**Encapsulation:** Properties and setters in the Book class control book prices and quantities.
 
 **One-to-Many Relationship:** One customer can have many orders, but each order belongs to one customer.
 
-**Many-to-Many Relationship:** One order can contain different books, and the same book can be included in different orders. I used the OrderItem class to connect them.
+**Many-to-Many Relationship:** One customer can order many books, and one book can be ordered by many customers. The OrderItem class connects customers and books and stores the quantity ordered.
 
 ## Technologies Used
 
