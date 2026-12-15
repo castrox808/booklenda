@@ -28,7 +28,11 @@ def run_cli(bookstore, filename):
                 print("No customers registered yet.")
             else:
                 for customer in bookstore.customers:
-                    print(customer.customer_id, customer.name, customer.email)
+                    print(
+                        customer.customer_id,
+                        customer.name,
+                        customer.email
+                    )
 
         elif choice == "3":
             title = input("Enter book title: ")
@@ -41,15 +45,20 @@ def run_cli(bookstore, filename):
                 print("Book added successfully!")
                 print("Book ID:", book.book_id)
 
-            except ValueError:
-                print("Please enter a valid price.")
+            except ValueError as error:
+                print("Error:", error)
 
         elif choice == "4":
             if not bookstore.books:
                 print("No books available in the catalogue.")
             else:
                 for book in bookstore.books:
-                    print(book.book_id, book.title, book.author, book.price)
+                    print(
+                        book.book_id,
+                        book.title,
+                        book.author,
+                        book.price
+                    )
 
         elif choice == "5":
             if not bookstore.books:
@@ -63,6 +72,7 @@ def run_cli(bookstore, filename):
                     new_price = float(input("Enter the new price: "))
 
                     bookstore.update_book_price(book_id, new_price)
+
                     print("Book price updated successfully!")
 
                 except ValueError as error:
@@ -75,5 +85,3 @@ def run_cli(bookstore, filename):
 
         else:
             print("Invalid choice. Please select from 1 to 6.")
-
-
