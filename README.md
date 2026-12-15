@@ -3,7 +3,7 @@
 
 ## Project Overview
 
-Booklenda is a beginner-friendly Python command-line application for managing customers and books in a bookstore.
+Booklenda is a  Python command-line application for managing customers and books in a bookstore.
 
 ## Features
 
