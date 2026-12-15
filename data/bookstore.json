@@ -1,5 +1,19 @@
 {
-    "customers": [],
-    "books": [],
+    "customers": [
+        {
+            "customer_id": 1,
+            "name": "john",
+            "email": "ggggg",
+            "owned_books": []
+        }
+    ],
+    "books": [
+        {
+            "book_id": 1,
+            "title": "ggggg",
+            "author": "john",
+            "price": 500.0
+        }
+    ],
     "customer_book_records": []
 }
