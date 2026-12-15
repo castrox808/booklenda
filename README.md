@@ -7,12 +7,14 @@ Booklenda is a beginner-friendly Python command-line application for managing cu
 
 ## Features
 
-1. Register customers.
-2. View registered customers.
-3. Add books to the catalogue.
-4. View catalogue books.
-5. Update book prices.
-6. Save information before exiting.
+1. Register customer
+2. View customers
+3. Add catalogue book
+4. View catalogue books
+5. Update book price
+6. Add a book owned by a customer
+7. Select a catalogue book for a customer
+8. Save and exit
 
 ## Object-Oriented Programming
 
@@ -40,7 +42,7 @@ The `add_owned_book()` method adds books to this list. This allows one customer 
 ### 4. Many-to-Many Relationship
 The many-to-many relationship is implemented using the `CustomerBook` class and the `customer_book_records` list in the `Bookstore` class.
 
-One customer can select multiple books from the bookstore catalogue, and one catalogue book can be selected by multiple customers.
+many customera can select multiple books from the bookstore catalogue, and many catalogue books can be selected by multiple customers.
 
 The `CustomerBook` class connects a customer to a book. The `select_catalogue_book()` method creates these connections and stores them in `customer_book_records`.
 
@@ -53,9 +55,6 @@ This allows the application to maintain multiple customer-book relationships whi
 - `lib/` - Contains the application classes and data management.
 - `data/` - Stores bookstore information.
 
-## Requirements
-
-- Python 3.14 or compatible Python 3 version.
 
 ## How to Run
 
