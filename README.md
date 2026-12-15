@@ -1,49 +1,49 @@
 
 # Booklenda - Bookstore Management System
 
-## About the Project
+## Project Overview
 
-This is a Python project that I created to manage a bookstore. It allows users to add books, register customers, create orders, view records and update information.
-
-The program also saves data in a JSON file so that the information is not lost when the program is closed.
+Booklenda is a beginner-friendly Python command-line application for managing customers and books in a bookstore.
 
 ## Features
 
-- Add books
-- View books
-- Register customers
-- View customers
-- Create orders
-- View orders
-- Update book details
-- Update customer details
-- Save and load data
+1. Register customers.
+2. View registered customers.
+3. Add books to the catalogue.
+4. View catalogue books.
+5. Update book prices.
+6. Save information before exiting.
 
-## OOP Concepts Used
+## Object-Oriented Programming
 
-**Inheritance:** The User class is inherited by Customer and Admin.
+- **Inheritance:** Customer and Admin inherit from the User class.
+- **Encapsulation:** The Book class uses a property to control book prices.
+- **One-to-many relationship:** One customer can have multiple personally owned books.
+- **Many-to-many relationship:** Multiple customers can select multiple books from the shared catalogue.
+- **Association class:** CustomerBook connects customers and catalogue books.
 
-**Encapsulation:** Properties and setters in the Book class control book prices and quantities.
+## Project Structure
 
-**One-to-Many Relationship:** One customer can have many orders, but each order belongs to one customer.
+- `main.py` - Starts the application.
+- `cli.py` - Contains the command-line menu.
+- `lib/` - Contains the application classes and data management.
+- `data/` - Stores bookstore information.
 
-**Many-to-Many Relationship:** One customer can order many books, and one book can be ordered by many customers. The OrderItem class connects customers and books and stores the quantity ordered.
+## Requirements
 
-## Technologies Used
-
-- Python
-- JSON
-- Git and GitHub
+- Python 3.14 or compatible Python 3 version.
 
 ## How to Run
 
-Open the project folder in the terminal and run:
+Open the terminal in the project folder and run:
 
+    python3 main.py
 
-python3 main.py
+## Data Storage
 
-Follow the instructions displayed in the menu.
+Booklenda uses JSON to save and load customer and book information.
 
-## Author
+The data is stored in:
 
-Created as part of my Python OOP independent project.
+    data/bookstore.json
+
