@@ -10,7 +10,9 @@ def run_cli(bookstore, filename):
         print("3. Add catalogue book")
         print("4. View catalogue books")
         print("5. Update book price")
-        print("6. Save and exit")
+        print("6. Add a book owned by a customer")
+        print("7. Select a catalogue book for a customer")
+        print("8. Save and exit")
 
         choice = input("Choose an option: ")
 
@@ -79,9 +81,37 @@ def run_cli(bookstore, filename):
                     print("Error:", error)
 
         elif choice == "6":
+            try:
+                customer_id = int(input("Enter customer ID: "))
+                title = input("Enter book title: ")
+                author = input("Enter book author: ")
+                price = float(input("Enter book price: "))
+
+                bookstore.add_customer_owned_book(
+                    customer_id, title, author, price
+                )
+
+                print("Book added to customer's owned books!")
+
+            except ValueError as error:
+                print("Error:", error)
+
+        elif choice == "7":
+            try:
+                customer_id = int(input("Enter customer ID: "))
+                book_id = int(input("Enter catalogue book ID: "))
+
+                bookstore.select_catalogue_book(customer_id, book_id)
+
+                print("Catalogue book selected successfully!")
+
+            except ValueError as error:
+                print("Error:", error)
+
+        elif choice == "8":
             DataManager.save(bookstore, filename)
             print("Information saved. Goodbye!")
             break
 
         else:
-            print("Invalid choice. Please select from 1 to 6.")
+            print("Invalid choice. Please select from 1 to 8.")
