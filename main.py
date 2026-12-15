@@ -1,20 +1,11 @@
-
-from lib.bookstore import Bookstore
 from lib.data_manager import DataManager
-from cli import BookstoreCLI
+from cli import run_cli
 
 
 def main():
-    bookstore = Bookstore()
-    data_manager = DataManager()
-
-    data_manager.load_data(bookstore)
-
-    cli = BookstoreCLI(bookstore)
-
-    cli.run()
-
-    data_manager.save_data(bookstore)
+    filename = "data/bookstore.json"
+    bookstore = DataManager.load(filename)
+    run_cli(bookstore, filename)
 
 
 if __name__ == "__main__":
