@@ -9,7 +9,8 @@ def run_cli(bookstore, filename):
         print("2. View customers")
         print("3. Add catalogue book")
         print("4. View catalogue books")
-        print("5. Save and exit")
+        print("5. Update book price")
+        print("6. Save and exit")
 
         choice = input("Choose an option: ")
 
@@ -27,11 +28,7 @@ def run_cli(bookstore, filename):
                 print("No customers registered yet.")
             else:
                 for customer in bookstore.customers:
-                    print(
-                        customer.customer_id,
-                        customer.name,
-                        customer.email
-                    )
+                    print(customer.customer_id, customer.name, customer.email)
 
         elif choice == "3":
             title = input("Enter book title: ")
@@ -52,18 +49,31 @@ def run_cli(bookstore, filename):
                 print("No books available in the catalogue.")
             else:
                 for book in bookstore.books:
-                    print(
-                        book.book_id,
-                        book.title,
-                        book.author,
-                        book.price
-                    )
+                    print(book.book_id, book.title, book.author, book.price)
 
         elif choice == "5":
+            if not bookstore.books:
+                print("There are no books to update.")
+            else:
+                for book in bookstore.books:
+                    print(book.book_id, book.title, book.price)
+
+                try:
+                    book_id = int(input("Enter the book ID: "))
+                    new_price = float(input("Enter the new price: "))
+
+                    bookstore.update_book_price(book_id, new_price)
+                    print("Book price updated successfully!")
+
+                except ValueError as error:
+                    print("Error:", error)
+
+        elif choice == "6":
             DataManager.save(bookstore, filename)
             print("Information saved. Goodbye!")
             break
 
         else:
-            print("Invalid choice. Please select from 1 to 5.")
+            print("Invalid choice. Please select from 1 to 6.")
+
 
