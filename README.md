@@ -1,49 +1,74 @@
-
 # Booklenda - Bookstore Management System
 
-## About the Project
+## Project Overview
 
-This is a Python project that I created to manage a bookstore. It allows users to add books, register customers, create orders, view records and update information.
-
-The program also saves data in a JSON file so that the information is not lost when the program is closed.
+Booklenda is a Python command-line application that helps manage customers and books in a bookstore.
 
 ## Features
 
-- Add books
-- View books
-- Register customers
-- View customers
-- Create orders
-- View orders
-- Update book details
-- Update customer details
-- Save and load data
+1. Register customer
+2. View customers
+3. Add catalogue book
+4. View catalogue books
+5. Update book price
+6. Add a book owned by a customer
+7. Select a catalogue book for a customer
+8. Save and exit
 
-## OOP Concepts Used
+## Object-Oriented Programming Concepts
 
-**Inheritance:** I created a User class which is inherited by the Customer and Admin classes.
+### 1. Encapsulation
 
-**Encapsulation:** I used properties and setters in the Book class to control the price and quantity of books.
+I used encapsulation in the Book class. I used the property and price setter to control how the price is accessed and updated. The setter checks if the new price is negative and raises a ValueError if it is. This helps prevent invalid prices from being stored.
 
-**One-to-Many Relationship:** One customer can have many orders, but each order belongs to one customer.
+### 2. Inheritance
 
-**Many-to-Many Relationship:** One order can contain different books, and the same book can be included in different orders. I used the OrderItem class to connect them.
+I used the User class as the parent class. Both Customer and Admin inherit from User.
 
-## Technologies Used
+The User class contains common attributes such as name and email.
 
-- Python
-- JSON
-- Git and GitHub
+The Customer class inherits these attributes and also has a customer ID and a list of owned books.
+
+The Admin class also inherits the name and email attributes from User.
+
+I used super().__init__(name, email) in both child classes to reuse the constructor from the parent class.
+
+### 3. One-to-Many Relationship
+
+The one-to-many relationship is between Customer and Book.
+
+One customer can own many books. In the Customer class, I created an empty list called owned_books to store the books belonging to that customer.
+
+The add_owned_book() method is used to add books to the customer's list.
+
+### 4. Many-to-Many Relationship
+
+I implemented the many-to-many relationship using the CustomerBook class and the customer_book_records list in the Bookstore class.
+
+Many customers can select multiple books from the catalogue, and the same catalogue book can be selected by different customers.
+
+The CustomerBook class connects a customer to a book. The select_catalogue_book() method creates these connections and stores them in customer_book_records.
+
+This also prevents the same customer from selecting the same catalogue book more than once.
+
+## Project Structure
+
+- main.py - Starts the application.
+- cli.py - Contains the command-line menu.
+- lib/ - Contains the application classes and data management.
+- data/ - Stores bookstore information.
 
 ## How to Run
 
-Open the project folder in the terminal and run:
+Open the terminal in the project folder and run:
 
+    python3 main.py
 
-python3 main.py
+## Data Storage
 
-Follow the instructions displayed in the menu.
+Booklenda uses JSON to save and load customer and book information.
 
-## Author
+The data is stored in:
 
-Created as part of my Python OOP independent project.
+    data/bookstore.json
+

@@ -1,169 +1,117 @@
 
-from lib.book import Book
-from lib.customer import Customer
-from lib.order import Order
+from lib.data_manager import DataManager
 
 
-class BookstoreCLI:
-    def __init__(self, bookstore):
-        self.bookstore = bookstore
+def run_cli(bookstore, filename):
+    while True:
+        print("\n===== BOOKLENDA BOOKSTORE =====")
+        print("1. Register customer")
+        print("2. View customers")
+        print("3. Add catalogue book")
+        print("4. View catalogue books")
+        print("5. Update book price")
+        print("6. Add a book owned by a customer")
+        print("7. Select a catalogue book for a customer")
+        print("8. Save and exit")
 
-    def display_menu(self):
-        print("\n===== BOOKLENDA - BOOKSTORE MANAGEMENT SYSTEM =====")
-        print("1. View Books")
-        print("2. View Customers")
-        print("3. View Orders")
-        print("4. Add Book")
-        print("5. Register Customer")
-        print("6. Create Order")
-        print("7. Update Book")
-        print("8. Update Customer")
-        print("9. Exit")
+        choice = input("Choose an option: ")
 
-    def add_book(self):
-        title = input("Enter book title: ")
-        author = input("Enter author: ")
+        if choice == "1":
+            name = input("Enter customer name: ")
+            email = input("Enter customer email: ")
 
-        if not title.strip() or not author.strip():
-            print("Title and author cannot be empty.")
-            return
+            customer = bookstore.add_customer(name, email)
 
-        try:
-            price = float(input("Enter book price: "))
-            quantity = int(input("Enter quantity: "))
+            print("Customer registered successfully!")
+            print("Customer ID:", customer.customer_id)
 
-            book = Book(title, author, price, quantity)
-            self.bookstore.add_book(book)
+        elif choice == "2":
+            if not bookstore.customers:
+                print("No customers registered yet.")
+            else:
+                for customer in bookstore.customers:
+                    print(
+                        customer.customer_id,
+                        customer.name,
+                        customer.email
+                    )
 
-        except ValueError as error:
-            print(f"Error: {error}")
+        elif choice == "3":
+            title = input("Enter book title: ")
+            author = input("Enter book author: ")
 
-    def register_customer(self):
-        name = input("Enter customer name: ")
-        email = input("Enter customer email: ")
+            try:
+                price = float(input("Enter book price: "))
+                book = bookstore.add_book(title, author, price)
 
-        if not name.strip() or not email.strip():
-            print("Name and email cannot be empty.")
-            return
+                print("Book added successfully!")
+                print("Book ID:", book.book_id)
 
-        try:
-            customer_id = int(input("Enter customer ID: "))
+            except ValueError as error:
+                print("Error:", error)
 
-            customer = Customer(name, email, customer_id)
-            self.bookstore.add_customer(customer)
+        elif choice == "4":
+            if not bookstore.books:
+                print("No books available in the catalogue.")
+            else:
+                for book in bookstore.books:
+                    print(
+                        book.book_id,
+                        book.title,
+                        book.author,
+                        book.price
+                    )
 
-        except ValueError:
-            print("Please enter a valid customer ID.")
-
-    def create_order(self):
-        if not self.bookstore.customers:
-            print("Please register a customer first.")
-            return
-
-        if not self.bookstore.books:
-            print("Please add books first.")
-            return
-
-        try:
-            customer_id = int(input("Enter customer ID: "))
-
-            customer = None
-
-            for registered_customer in self.bookstore.customers:
-                if registered_customer.customer_id == customer_id:
-                    customer = registered_customer
-                    break
-
-            if customer is None:
-                print("Customer not found.")
-                return
-
-            order_id = len(self.bookstore.orders) + 1
-            order = Order(order_id, customer)
-
-            while True:
-                self.bookstore.display_books()
-
-                book_title = input("Enter book title to order (or done): ")
-
-                if book_title.lower() == "done":
-                    break
-
-                book = None
-
-                for available_book in self.bookstore.books:
-                    if available_book.title.lower() == book_title.lower():
-                        book = available_book
-                        break
-
-                if book is None:
-                    print("Book not found.")
-                    continue
+        elif choice == "5":
+            if not bookstore.books:
+                print("There are no books to update.")
+            else:
+                for book in bookstore.books:
+                    print(book.book_id, book.title, book.price)
 
                 try:
-                    quantity = int(input("Enter quantity: "))
-                    order.add_book(book, quantity)
-                    print("Book added to order.")
+                    book_id = int(input("Enter the book ID: "))
+                    new_price = float(input("Enter the new price: "))
+
+                    bookstore.update_book_price(book_id, new_price)
+
+                    print("Book price updated successfully!")
 
                 except ValueError as error:
-                    print(f"Error: {error}")
+                    print("Error:", error)
 
-            if order.items:
-                self.bookstore.add_order(order)
-                order.display_order()
-            else:
-                print("No books were added to the order.")
+        elif choice == "6":
+            try:
+                customer_id = int(input("Enter customer ID: "))
+                title = input("Enter book title: ")
+                author = input("Enter book author: ")
+                price = float(input("Enter book price: "))
 
-        except ValueError:
-            print("Please enter a valid customer ID.")
+                bookstore.add_customer_owned_book(
+                    customer_id, title, author, price
+                )
 
-    def update_book(self):
-        title = input("Enter the title of the book to update: ")
-        self.bookstore.update_book(title)
+                print("Book added to customer's owned books!")
 
-    def update_customer(self):
-        try:
-            customer_id = int(input("Enter customer ID to update: "))
-            self.bookstore.update_customer(customer_id)
+            except ValueError as error:
+                print("Error:", error)
 
-        except ValueError:
-            print("Please enter a valid customer ID.")
+        elif choice == "7":
+            try:
+                customer_id = int(input("Enter customer ID: "))
+                book_id = int(input("Enter catalogue book ID: "))
 
-    def run(self):
-        while True:
-            self.display_menu()
+                bookstore.select_catalogue_book(customer_id, book_id)
 
-            choice = input("Choose an option: ")
+                print("Catalogue book selected successfully!")
 
-            if choice == "1":
-                self.bookstore.display_books()
+            except ValueError as error:
+                print("Error:", error)
 
-            elif choice == "2":
-                self.bookstore.display_customers()
+        elif choice == "8":
+            DataManager.save(bookstore, filename)
+            print("Information saved. Goodbye!")
+            break
 
-            elif choice == "3":
-                self.bookstore.display_orders()
-
-            elif choice == "4":
-                self.add_book()
-
-            elif choice == "5":
-                self.register_customer()
-
-            elif choice == "6":
-                self.create_order()
-
-            elif choice == "7":
-                self.update_book()
-
-            elif choice == "8":
-                self.update_customer()
-
-            elif choice == "9":
-                print("Thank you for using the bookstore system!")
-                break
-
-            else:
-                print("Invalid choice. Please try again.")
-
-
+        else:
+            print("Invalid choice. Please select from 1 to 8.")

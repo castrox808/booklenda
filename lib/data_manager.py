@@ -1,125 +1,112 @@
-
 import json
-import os
+from pathlib import Path
 
-from lib.book import Book
+from lib.bookstore import Bookstore
 from lib.customer import Customer
-from lib.order import Order
-from lib.order_item import OrderItem
+from lib.book import Book
+from lib.customer_book import CustomerBook
 
 
 class DataManager:
-    def __init__(self, filename="data/bookstore.json"):
-        self.filename = filename
-
-    def save_data(self, bookstore):
+    @staticmethod
+    def save(bookstore, filename):
         data = {
-            "books": [],
             "customers": [],
-            "orders": []
+            "books": [],
+            "customer_book_records": []
         }
+
+        for customer in bookstore.customers:
+            customer_data = {
+                "customer_id": customer.customer_id,
+                "name": customer.name,
+                "email": customer.email,
+                "owned_books": []
+            }
+
+            for book in customer.owned_books:
+                customer_data["owned_books"].append({
+                    "title": book.title,
+                    "author": book.author,
+                    "price": book.price
+                })
+
+            data["customers"].append(customer_data)
 
         for book in bookstore.books:
             data["books"].append({
+                "book_id": book.book_id,
                 "title": book.title,
                 "author": book.author,
-                "price": book.price,
-                "quantity": book.quantity
+                "price": book.price
             })
 
-        for customer in bookstore.customers:
-            data["customers"].append({
-                "name": customer.name,
-                "email": customer.email,
-                "customer_id": customer.customer_id
+        for record in bookstore.customer_book_records:
+            data["customer_book_records"].append({
+                "customer_id": record.customer.customer_id,
+                "book_id": record.book.book_id
             })
 
-        for order in bookstore.orders:
-            order_data = {
-                "order_id": order.order_id,
-                "customer_id": order.customer.customer_id,
-                "items": []
-            }
+        path = Path(filename)
+        path.parent.mkdir(parents=True, exist_ok=True)
 
-            for item in order.items:
-                book_id = bookstore.books.index(item.book) + 1
-
-                order_data["items"].append({
-                    "book_id": book_id,
-                    "quantity": item.quantity
-                })
-
-            data["orders"].append(order_data)
-
-        folder = os.path.dirname(self.filename)
-
-        if folder:
-            os.makedirs(folder, exist_ok=True)
-
-        with open(self.filename, "w") as file:
+        with path.open("w", encoding="utf-8") as file:
             json.dump(data, file, indent=4)
 
-        print("Data saved successfully!")
+    @staticmethod
+    def load(filename):
+        bookstore = Bookstore()
+        path = Path(filename)
 
-    def load_data(self, bookstore):
-        if not os.path.exists(self.filename):
-            return
+        if not path.exists():
+            return bookstore
 
-        with open(self.filename, "r") as file:
+        with path.open("r", encoding="utf-8") as file:
             data = json.load(file)
-
-        bookstore.books = []
-        bookstore.customers = []
-        bookstore.orders = []
-
-        for book_data in data["books"]:
-            book = Book(
-                book_data["title"],
-                book_data["author"],
-                book_data["price"],
-                book_data["quantity"]
-            )
-
-            bookstore.books.append(book)
 
         for customer_data in data["customers"]:
             customer = Customer(
+                customer_data["customer_id"],
                 customer_data["name"],
-                customer_data["email"],
-                customer_data["customer_id"]
+                customer_data["email"]
             )
+
+            for book_data in customer_data["owned_books"]:
+                book = Book(
+                    0,
+                    book_data["title"],
+                    book_data["author"],
+                    book_data["price"]
+                )
+                customer.add_owned_book(book)
 
             bookstore.customers.append(customer)
 
-        for order_data in data["orders"]:
-            customer = None
+        for book_data in data["books"]:
+            book = Book(
+                book_data["book_id"],
+                book_data["title"],
+                book_data["author"],
+                book_data["price"]
+            )
+            bookstore.books.append(book)
 
-            for registered_customer in bookstore.customers:
-                if registered_customer.customer_id == order_data["customer_id"]:
-                    customer = registered_customer
-                    break
+        for record_data in data["customer_book_records"]:
+            customer = bookstore.find_customer(record_data["customer_id"])
+            book = bookstore.find_book(record_data["book_id"])
 
-            if customer is None:
-                continue
+            if customer is not None and book is not None:
+                record = CustomerBook(customer, book)
+                bookstore.customer_book_records.append(record)
 
-            order = Order(order_data["order_id"], customer)
+        if bookstore.customers:
+            bookstore.next_customer_id = max(
+                customer.customer_id for customer in bookstore.customers
+            ) + 1
 
-            for item_data in order_data["items"]:
-                book_index = item_data["book_id"] - 1
+        if bookstore.books:
+            bookstore.next_book_id = max(
+                book.book_id for book in bookstore.books
+            ) + 1
 
-                if 0 <= book_index < len(bookstore.books):
-                    book = bookstore.books[book_index]
-
-                    item = OrderItem(
-                        order,
-                        book,
-                        item_data["quantity"]
-                    )
-
-                    order.items.append(item)
-
-            bookstore.orders.append(order)
-            customer.add_order(order)
-
-        print("Data loaded successfully!")
-
+        return bookstore

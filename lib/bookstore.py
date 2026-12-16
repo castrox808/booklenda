@@ -1,89 +1,88 @@
 
+from lib.customer import Customer
+from lib.book import Book
+from lib.customer_book import CustomerBook
+from lib.owned_book import OwnedBook
+
+
 class Bookstore:
     def __init__(self):
-        self.books = []
         self.customers = []
-        self.orders = []
+        self.books = []
+        self.customer_book_records = []
+        self.next_customer_id = 1
+        self.next_book_id = 1
 
-    def add_book(self, book):
-        self.books.append(book)
-        print("Book added successfully!")
-
-    def add_customer(self, customer):
+    def add_customer(self, name, email):
+        customer = Customer(self.next_customer_id, name, email)
         self.customers.append(customer)
-        print("Customer added successfully!")
+        self.next_customer_id += 1
+        return customer
 
-    def add_order(self, order):
-        self.orders.append(order)
-        order.customer.add_order(order)
-        print("Order created successfully!")
+    def add_book(self, title, author, price):
+        book = Book(self.next_book_id, title, author, price)
+        self.books.append(book)
+        self.next_book_id += 1
+        return book
 
-    def display_books(self):
-        if not self.books:
-            print("No books available.")
-            return
-
-        for book in self.books:
-            book.display_info()
-
-    def display_customers(self):
-        if not self.customers:
-            print("No customers registered.")
-            return
-
-        for customer in self.customers:
-            customer.display_info()
-
-    def display_orders(self):
-        if not self.orders:
-            print("No orders available.")
-            return
-
-        for order in self.orders:
-            order.display_order()
-
-    def update_book(self, title):
-        for book in self.books:
-            if book.title.lower() == title.lower():
-                new_title = input("Enter new title: ")
-                new_author = input("Enter new author: ")
-
-                if not new_title.strip() or not new_author.strip():
-                    print("Title and author cannot be empty.")
-                    return
-
-                try:
-                    new_price = float(input("Enter new price: "))
-                    new_quantity = int(input("Enter new quantity: "))
-
-                    book.title = new_title
-                    book.author = new_author
-                    book.price = new_price
-                    book.quantity = new_quantity
-
-                    print("Book updated successfully!")
-
-                except ValueError as error:
-                    print(f"Error: {error}")
-
-                return
-
-        print("Book not found.")
-
-    def update_customer(self, customer_id):
+    def find_customer(self, customer_id):
         for customer in self.customers:
             if customer.customer_id == customer_id:
-                new_name = input("Enter new customer name: ")
-                new_email = input("Enter new customer email: ")
+                return customer
+        return None
 
-                if not new_name.strip() or not new_email.strip():
-                    print("Name and email cannot be empty.")
-                    return
+    def find_book(self, book_id):
+        for book in self.books:
+            if book.book_id == book_id:
+                return book
+        return None
 
-                customer.name = new_name
-                customer.email = new_email
+    def add_customer_owned_book(self, customer_id, title, author, price):
+        customer = self.find_customer(customer_id)
 
-                print("Customer updated successfully!")
-                return
+        if customer is None:
+            raise ValueError("Customer not found")
 
-        print("Customer not found.")
+        book = OwnedBook(title, author, price)
+        customer.add_owned_book(book)
+
+        return book
+
+    def select_catalogue_book(self, customer_id, book_id):
+        customer = self.find_customer(customer_id)
+        book = self.find_book(book_id)
+
+        if customer is None:
+            raise ValueError("Customer not found")
+
+        if book is None:
+            raise ValueError("Book not found")
+
+        for record in self.customer_book_records:
+            if record.customer == customer and record.book == book:
+                raise ValueError("This customer already selected this book")
+
+        record = CustomerBook(customer, book)
+        self.customer_book_records.append(record)
+        return record
+
+    def update_book_price(self, book_id, new_price):
+        book = self.find_book(book_id)
+
+        if book is None:
+            raise ValueError("Book not found")
+
+        book.price = new_price
+
+    def delete_book(self, book_id):
+        book = self.find_book(book_id)
+
+        if book is None:
+            raise ValueError("Book not found")
+
+        self.books.remove(book)
+
+        self.customer_book_records = [
+            record for record in self.customer_book_records
+            if record.book != book
+        ]
