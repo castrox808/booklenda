@@ -1,7 +1,9 @@
+
 from lib.customer import Customer
 from lib.book import Book
 from lib.customer_book import CustomerBook
 from lib.owned_book import OwnedBook
+
 
 class Bookstore:
     def __init__(self):
@@ -35,18 +37,18 @@ class Bookstore:
                 return book
         return None
 
-   def add_customer_owned_book(self, customer_id, title, author, price):
-    customer = self.find_customer(customer_id)
+    def add_customer_owned_book(self, customer_id, title, author, price):
+        customer = self.find_customer(customer_id)
 
-    if customer is None:
-        raise ValueError("Customer not found")
+        if customer is None:
+            raise ValueError("Customer not found")
 
-    book = OwnedBook(title, author, price)
-    customer.add_owned_book(book)
+        book = OwnedBook(title, author, price)
+        customer.add_owned_book(book)
 
-    return book
+        return book
 
- def select_catalogue_book(self, customer_id, book_id):
+    def select_catalogue_book(self, customer_id, book_id):
         customer = self.find_customer(customer_id)
         book = self.find_book(book_id)
 
