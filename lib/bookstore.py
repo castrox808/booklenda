@@ -46,8 +46,7 @@ class Bookstore:
 
     return book
 
-    # Many-to-many relationship
-    def select_catalogue_book(self, customer_id, book_id):
+ def select_catalogue_book(self, customer_id, book_id):
         customer = self.find_customer(customer_id)
         book = self.find_book(book_id)
 
